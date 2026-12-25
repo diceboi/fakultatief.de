@@ -26,7 +26,7 @@ export default function Hero() {
           quality={90}
         />
         {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-dark/95 via-dark/70 to-dark/40" />
+        <div className="absolute inset-0 bg-black" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/30" />
       </div>
 
