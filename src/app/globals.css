@@ -83,3 +83,45 @@ body {
 .swiper-pagination-bullet-active {
   background: var(--color-primary) !important;
 }
+
+/* ── Locale dropdown popover ── */
+@layer components {
+  .locale-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    overflow: hidden;
+  }
+
+  @supports (position-area: block-end) {
+    .locale-popover {
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline;
+      margin-block-start: 0.5rem;
+      min-inline-size: anchor-size(width);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .locale-popover {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition: opacity 150ms ease-out, translate 150ms ease-out, display 150ms, overlay 150ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .locale-popover:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 120ms;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}

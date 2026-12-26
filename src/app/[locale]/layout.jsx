@@ -31,7 +31,7 @@ export default async function LocaleLayout({ children, params }) {
 
   return (
     <html lang={locale} className={interTight.variable}>
-      <body className="antialiased">
+      <body className="antialiased bg-black">
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main>{children}</main>

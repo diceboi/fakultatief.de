@@ -37,14 +37,14 @@ const SingleLine = ({ type }) => {
 const FloatingImage = ({ src, alt, positionClass, delay, sizeClass, lines = [] }) => (
   <motion.div
     className={`absolute z-0 ${sizeClass} ${positionClass}`}
-    animate={{ 
+    animate={{
       y: [0, -10, 0]
     }}
-    transition={{ 
-      duration: 5 + Math.random() * 3, 
-      repeat: Infinity, 
+    transition={{
+      duration: 5 + Math.random() * 3,
+      repeat: Infinity,
       ease: "easeInOut",
-      delay: delay 
+      delay: delay
     }}
   >
     {lines.map((line, idx) => (
@@ -60,58 +60,58 @@ export default function About() {
   const t = useTranslations("about");
 
   return (
-    <Section id="about" className="relative overflow-hidden min-h-[90vh] flex items-center justify-center py-20 md:py-32 bg-dark">
-      
+    <Section id="about" className="relative overflow-hidden min-h-[90vh] flex items-center justify-center py-20 md:py-32 bg-black">
+
       {/* Top fade to gently hide the extending lines at the section boundary */}
       <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-dark to-transparent z-20 pointer-events-none" />
 
       {/* Background scattered images (closer to text and straight) */}
-      
+
       {/* Top Left (Hidden on mobile) */}
-      <FloatingImage 
-        src="/images/polish-1.webp" 
-        alt="Polish" 
-        positionClass="hidden md:block top-[15%] left-[15%]" 
+      <FloatingImage
+        src="/images/polish-1.webp"
+        alt="Polish"
+        positionClass="hidden md:block top-[15%] left-[15%]"
         delay={0}
         sizeClass="w-24 h-32 sm:w-32 sm:h-40 lg:w-48 lg:h-64"
         lines={['top-left', 'left-up']}
       />
-      
+
       {/* Top Right (Visible on mobile, top-right corner) */}
-      <FloatingImage 
-        src="/images/garage-2.webp" 
-        alt="Garage" 
-        positionClass="top-[5%] right-[2%] md:top-[20%] md:right-[15%]" 
+      <FloatingImage
+        src="/images/garage-2.webp"
+        alt="Garage"
+        positionClass="top-[5%] right-[2%] md:top-[20%] md:right-[15%]"
         delay={1}
         sizeClass="w-20 h-28 sm:w-36 sm:h-48 lg:w-56 lg:h-72"
         lines={['top-right', 'right-up']}
       />
 
       {/* Bottom Left (Visible on mobile, bottom-left corner) */}
-      <FloatingImage 
-        src="/images/detail-1.webp" 
-        alt="Detailing" 
-        positionClass="bottom-[5%] left-[2%] md:bottom-[15%] md:left-[20%]" 
+      <FloatingImage
+        src="/images/detail-1.webp"
+        alt="Detailing"
+        positionClass="bottom-[5%] left-[2%] md:bottom-[15%] md:left-[20%]"
         delay={2}
         sizeClass="w-24 h-32 sm:w-40 sm:h-52 lg:w-64 lg:h-80"
         lines={['bottom-left', 'left-down']}
       />
 
       {/* Bottom Right (Hidden on mobile) */}
-      <FloatingImage 
-        src="/images/result-3.webp" 
-        alt="Result" 
-        positionClass="hidden md:block bottom-[20%] right-[15%]" 
+      <FloatingImage
+        src="/images/result-3.webp"
+        alt="Result"
+        positionClass="hidden md:block bottom-[20%] right-[15%]"
         delay={1.5}
         sizeClass="w-24 h-32 sm:w-32 sm:h-40 lg:w-48 lg:h-64"
         lines={['bottom-right', 'right-down']}
       />
 
       {/* Middle Left (Hidden on mobile) */}
-      <FloatingImage 
-        src="/images/gallery-1.webp" 
-        alt="Gallery" 
-        positionClass="hidden md:block top-[50%] left-[10%]" 
+      <FloatingImage
+        src="/images/gallery-1.webp"
+        alt="Gallery"
+        positionClass="hidden md:block top-[50%] left-[10%]"
         delay={0.5}
         sizeClass="w-20 h-28 sm:w-28 sm:h-36 lg:w-40 lg:h-56"
         lines={['top-left', 'bottom-left']}
@@ -128,11 +128,11 @@ export default function About() {
         <SectionLabel className="justify-center mb-6">
           {t("label")}
         </SectionLabel>
-        
+
         <H2 className="mb-8 mx-auto max-w-lg leading-tight">
           {t("title")}
         </H2>
-        
+
         <Paragraph className="mb-10 text-white/80 leading-relaxed text-lg md:text-xl">
           {t("description")}
         </Paragraph>

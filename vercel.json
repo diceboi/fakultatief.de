@@ -1,0 +1,3 @@
+{
+  "ignoreCommand": "echo \"$VERCEL_GIT_COMMIT_MESSAGE\" | grep -qiF '[skip ci]' && exit 0 || exit 1"
+}

@@ -24,8 +24,8 @@ export function H1({
 }) {
   return (
     <Tag
-      className={`font-heading lowercase tracking-tighter ${color} ${weight} ${className}`}
-      style={{ fontSize: "var(--type-h1)", lineHeight: 1.05 }}
+      className={`font-heading tracking-normal ${color} ${weight} ${className}`}
+      style={{ fontSize: "var(--type-h1)", lineHeight: 1.00 }}
       {...props}
     >
       {children}
@@ -165,6 +165,26 @@ export function ButtonText({
   return (
     <Tag
       className={`font-body uppercase tracking-wider ${color} ${weight} ${className}`}
+      style={{ fontSize: "var(--type-button)" }}
+      {...props}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/* ── NavText ── */
+export function NavText({
+  color = "text-current",
+  weight = "font-normal",
+  className = "",
+  as: Tag = "span",
+  children,
+  ...props
+}) {
+  return (
+    <Tag
+      className={`font-body uppercase tracking-tight ${color} ${weight} ${className}`}
       style={{ fontSize: "var(--type-button)" }}
       {...props}
     >
